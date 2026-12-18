@@ -34,6 +34,17 @@ jobs:
       - name: Install Playwright browsers
         run: python -m playwright install --with-deps chromium
 
+      - name: Check website access
+        run: |
+          echo "Checking homepage..."
+          curl -sS -L -o /tmp/home.html -w "Homepage HTTP status: %{http_code}\n" https://automationexercise.com/
+
+          echo "Checking API..."
+          curl -sS -L -o /tmp/api.html -w "API HTTP status: %{http_code}\n" https://automationexercise.com/api/productsList
+
+          echo "Homepage response preview:"
+          head -c 1000 /tmp/home.html
+
       # Step 5: Run the test suite
       - name: Run Pytest
         run: python -m pytest
