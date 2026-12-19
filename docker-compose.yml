@@ -1,0 +1,7 @@
+
+services:
+  qa-tests:
+    build: .
+    image: ecommerce-qa-automation
+    container_name: ecommerce-qa-tests
+    command: python -m pytest
